@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Monochrome theme. Two colors total — everything else is opacity.
+--------------------------------------------------------------------------- */
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #f2f2f2;
+  --line: rgba(242, 242, 242, 0.14);
+  --muted: rgba(242, 242, 242, 0.55);
+  --faint: rgba(242, 242, 242, 0.06);
+}
+
+[data-theme="light"] {
+  --bg: #fafafa;
+  --fg: #111111;
+  --line: rgba(17, 17, 17, 0.14);
+  --muted: rgba(17, 17, 17, 0.55);
+  --faint: rgba(17, 17, 17, 0.05);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --font-display: var(--font-grotesk);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  transition: background-color 240ms ease, color 240ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Native cursor hidden only on devices with a fine pointer —
+   the custom cursor takes over there. Touch devices are untouched. */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Custom dual-element cursor
+--------------------------------------------------------------------------- */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #fff;
+  transition: width 200ms ease, height 200ms ease, opacity 200ms ease;
+}
+
+.cursor-ring.is-active {
+  width: 56px;
+  height: 56px;
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------------
+   Mouse-following spotlight grid background
+--------------------------------------------------------------------------- */
+
+.spotlight-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 30%),
+    rgba(0, 0, 0, 0.9),
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 30%),
+    rgba(0, 0, 0, 0.9),
+    transparent 75%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   Hero name — per-letter hover
+--------------------------------------------------------------------------- */
+
+.hero-letter {
+  display: inline-block;
+  transition: transform 180ms ease, color 180ms ease;
+  -webkit-text-stroke: 0 transparent;
+}
+
+.hero-letter:hover {
+  transform: translateY(-0.07em);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--fg);
+}
+
+/* ---------------------------------------------------------------------------
+   Editorial details
+--------------------------------------------------------------------------- */
+
+.section-rule {
+  border-top: 1px solid var(--line);
+}
+
+.mono-label {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 240ms ease;
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-letter,
+  .cursor-ring,
+  .link-underline::after {
+    transition: none;
+  }
+}
