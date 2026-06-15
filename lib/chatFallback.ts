@@ -54,11 +54,6 @@ const rules: Rule[] = [
     answer:
       "Viet is looking for software engineering, full-stack, cloud, and AI/ML internships — Toronto or remote. Best way to reach him: vietnguy05@gmail.com.",
   },
-  {
-    keywords: ["hobby", "hobbies", "fun", "guitar", "climb", "outside"],
-    answer:
-      "Outside of engineering: guitar (a 60+ song repertoire), bouldering in the V4–V5 range, snowboarding, and learning Korean. He also supervises pools for the City of Toronto, which makes for better leadership stories than most group projects.",
-  },
 ];
 
 export const fallbackDefault =
