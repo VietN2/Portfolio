@@ -23,7 +23,7 @@ export const about = {
   paragraphs: [
     "I'm a computer engineering student at York University in Toronto. I like building things from the ground up so I actually understand how they work — last year that meant designing a 4-bit CPU in Verilog, module by module, and debugging it through waveform traces until the test programs passed.",
     "Right now I'm building FocusFlow, a productivity dashboard designed around a Claude agent that will triage raw brain dumps into structured tasks through direct database tool use. It started as a tool I needed myself, which is the best reason to keep shipping.",
-    "Away from a keyboard I supervise lifeguards for the City of Toronto, climb V4–V5 boulders, and keep adding to a 60-plus song guitar repertoire.",
+    "Away from a keyboard I supervise lifeguards for the City of Toronto",
   ],
 };
 
